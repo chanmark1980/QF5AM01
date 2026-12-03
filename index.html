@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 營銷Webapp與香港開放數據實戰｜Edmund Choi</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #faf9f6;
+      color: #1c1917;
+    }
+    .font-serif-display {
+      font-family: 'Noto Serif TC', Georgia, 'Times New Roman', serif;
+    }
+    .code-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .toast-enter {
+      animation: toastSlideUp 0.2s ease-out forwards;
+    }
+    @keyframes toastSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-30 bg-[#faf9f6]/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#intro" class="text-sm sm:text-base font-bold text-stone-900 truncate hover:text-blue-700 transition">
+        AI 營銷Webapp與香港開放數據實戰
+      </a>
+
+      <nav class="flex items-center gap-1.5 overflow-x-auto py-1" aria-label="課程章節導覽">
+        <a href="#intro" data-section="intro" class="nav-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-stone-300 text-stone-700 hover:border-blue-600 hover:text-blue-700 whitespace-nowrap transition">
+          課程簡介
+        </a>
+        <a href="#part1" data-section="part1" class="nav-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-stone-300 text-stone-700 hover:border-blue-600 hover:text-blue-700 whitespace-nowrap transition">
+          Part 1：社交聆聽
+        </a>
+        <a href="#part2" data-section="part2" class="nav-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-stone-300 text-stone-700 hover:border-blue-600 hover:text-blue-700 whitespace-nowrap transition">
+          Part 2：自動化內容製作
+        </a>
+        <a href="#part3" data-section="part3" class="nav-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-stone-300 text-stone-700 hover:border-blue-600 hover:text-blue-700 whitespace-nowrap transition">
+          Part 3：SEO網站
+        </a>
+        <a href="#part4" data-section="part4" class="nav-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-stone-300 text-stone-700 hover:border-blue-600 hover:text-blue-700 whitespace-nowrap transition">
+          Part 4：實時港鐵App
+        </a>
+        <a href="#part5" data-section="part5" class="nav-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-stone-300 text-stone-700 hover:border-blue-600 hover:text-blue-700 whitespace-nowrap transition">
+          Part 5：Open Data App
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Editorial Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-14">
+
+    <!-- Hero / Course Intro -->
+    <section id="intro" class="scroll-mt-24">
+      <h1 class="font-serif-display text-3xl sm:text-5xl font-black text-stone-900 tracking-tight leading-tight">
+        AI 營銷Webapp與香港開放數據實戰
+      </h1>
+      <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-stone-700">
+        <div><span class="font-semibold text-stone-900">講師：</span>Edmund Choi</div>
+        <div><span class="font-semibold text-stone-900">地點：</span>HKPC</div>
+        <div><span class="font-semibold text-stone-900">日期：</span>2 Dec 2026</div>
+      </div>
+
+      <hr class="my-6 border-stone-200" />
+
+      <div class="rounded-2xl bg-[#f0f5ff] border border-[#d6e4ff] p-5 sm:p-6">
+        <div class="text-xs font-bold text-blue-700 uppercase tracking-wider mb-1.5">課堂引言</div>
+        <p class="text-sm sm:text-base text-stone-700 leading-relaxed">
+          歡迎來到今日嘅課堂！今日我哋會重點學習點樣運用 AI 工具取代昂貴嘅第三方 SaaS，包括建立免費自動化社交聆聽、每日三平台內容生產線、SEO 電商網店，以及結合香港政府開放數據平台（<span class="font-semibold text-stone-900">data.gov.hk</span>）嘅公開 API 設計高流量 Web App。同學只需點擊各部分右上角嘅「複製」按鈕，即可將完整 Skill/Prompt 或數據集連結帶走實作。
+        </p>
+      </div>
+    </section>
+
+    <!-- PART 1: Demo 1 -->
+    <section id="part1" class="scroll-mt-24">
+      <div class="flex flex-wrap items-center gap-3 mb-2">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white">
+          Part 1 · Demo 1
+        </span>
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-stone-900">
+          Social Listening 社交聆聽與競品追蹤
+        </h2>
+      </div>
+      <p class="text-sm sm:text-base text-stone-600 leading-relaxed mb-5">
+        Native Meta DB competitor tracker — 示範點樣用 AI 自動讀取指定香港科技媒體專頁過去 48 小時嘅公開帖文，並生成獨立深色模式社交聆聽 Dashboard，追蹤讚好、留言、逐小時發帖走勢同匯出 CSV/JSON。
+      </p>
+
+      <div class="mb-3 rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs sm:text-sm text-amber-900 flex items-start gap-2">
+        <span class="shrink-0 font-bold">💡 實作提示：</span>
+        <span>此 Skill/Prompt 內含示範品牌專頁（Unwire.hk、ezone.hk、HKEPC），複製使用時請記得換入你自己需要 monitor 或製作的品牌專頁。</span>
+      </div>
+
+      <div class="rounded-2xl border border-stone-200 bg-[#f6f5f0] overflow-hidden shadow-sm">
+        <div class="px-5 py-3.5 flex items-center justify-between gap-4 border-b border-stone-200">
+          <div class="text-sm font-bold text-stone-900">
+            Skill/Prompt 1：香港科技媒體 Facebook 社交聆聽 Dashboard
+          </div>
+          <button
+            type="button"
+            data-copy-target="prompt1Text"
+            class="copy-btn shrink-0 px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-sm"
+          >
+            <span class="btn-label">複製</span>
+          </button>
+        </div>
+        <div class="bg-white p-5 sm:p-6">
+          <pre id="prompt1Text" class="code-mono text-xs sm:text-sm text-stone-800 whitespace-pre-wrap leading-relaxed"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 2: Demo 2 -->
+    <section id="part2" class="scroll-mt-24">
+      <div class="flex flex-wrap items-center gap-3 mb-2">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white">
+          Part 2 · Demo 2
+        </span>
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-stone-900">
+          Content Pipeline 每日三平台內容自動化
+        </h2>
+      </div>
+      <p class="text-sm sm:text-base text-stone-600 leading-relaxed mb-5">
+        Daily FB, IG &amp; Threads Post Creation - Automation Workflow — 示範點樣建立每日自動化內容編輯流程，跨來源追蹤 4 個香港科技媒體，自動撰寫三平台專屬語氣文案、製作 4:5 繁中配圖並寫入 Google Drive 及 Google Sheet。
+      </p>
+
+      <div class="mb-3 rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs sm:text-sm text-amber-900 flex items-start gap-2">
+        <span class="shrink-0 font-bold">💡 實作提示：</span>
+        <span>此 Skill/Prompt 內含示範品牌及專頁（AI Marketer HK、unwire HK、ezone、hkepc），複製使用時請記得換入你自己需要 monitor 或製作的品牌及專頁。</span>
+      </div>
+
+      <div class="rounded-2xl border border-stone-200 bg-[#f6f5f0] overflow-hidden shadow-sm">
+        <div class="px-5 py-3.5 flex items-center justify-between gap-4 border-b border-stone-200">
+          <div class="text-sm font-bold text-stone-900">
+            Skill/Prompt 2：AI Marketer HK 每日三平台（FB / IG / Threads）內容製作
+          </div>
+          <button
+            type="button"
+            data-copy-target="prompt2Text"
+            class="copy-btn shrink-0 px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-sm"
+          >
+            <span class="btn-label">複製</span>
+          </button>
+        </div>
+        <div class="bg-white p-5 sm:p-6">
+          <pre id="prompt2Text" class="code-mono text-xs sm:text-sm text-stone-800 whitespace-pre-wrap leading-relaxed"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 3: Demo 3 -->
+    <section id="part3" class="scroll-mt-24">
+      <div class="flex flex-wrap items-center gap-3 mb-2">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white">
+          Part 3 · Demo 3
+        </span>
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-stone-900">
+          Multi-Page E-Shop 多頁式香港蛋糕網店
+        </h2>
+      </div>
+      <p class="text-sm sm:text-base text-stone-600 leading-relaxed mb-5">
+        SEO-ready cake shop with Click-to-WhatsApp &amp; Google Sheets — 示範點樣用 React 建立具備完整 SEO 結構（Meta、JSON-LD、sitemap.xml、robots.txt）、WhatsApp 落單連結同 Google Sheets 訂閱表單嘅三頁式小店網站。
+      </p>
+
+      <div class="rounded-2xl border border-stone-200 bg-[#f6f5f0] overflow-hidden shadow-sm">
+        <div class="px-5 py-3.5 flex items-center justify-between gap-4 border-b border-stone-200">
+          <div class="text-sm font-bold text-stone-900">
+            Skill/Prompt 3：香港特色蛋糕小店 SEO 網站（React 基礎版）
+          </div>
+          <button
+            type="button"
+            data-copy-target="prompt3Text"
+            class="copy-btn shrink-0 px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-sm"
+          >
+            <span class="btn-label">複製</span>
+          </button>
+        </div>
+        <div class="bg-white p-5 sm:p-6">
+          <pre id="prompt3Text" class="code-mono text-xs sm:text-sm text-stone-800 whitespace-pre-wrap leading-relaxed"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 4: Demo 4 -->
+    <section id="part4" class="scroll-mt-24">
+      <div class="flex flex-wrap items-center gap-3 mb-2">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white">
+          Part 4 · Demo 4
+        </span>
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-stone-900">
+          Live HK MTR Arrival App 十分鐘港鐵實時到站應用
+        </h2>
+      </div>
+      <p class="text-sm sm:text-base text-stone-600 leading-relaxed mb-4">
+        One Skill/Prompt + official DATA.GOV.HK JSON feed — 示範點樣用 10 分鐘打造零後端伺服器嘅港鐵實時到站 Web App：由 AI 自動解析完整港鐵路線與車站結構、直接串接政府實時 JSON 數據，並提供未來 5 班車倒數及即時車站搜尋。
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+        <div class="rounded-xl bg-white border border-stone-200 p-3.5">
+          <div class="text-[11px] font-bold text-blue-700 uppercase">Feature &amp; Design 01 · Network Mapping</div>
+          <div class="text-sm font-bold text-stone-900 mt-0.5">完整路線結構</div>
+          <div class="text-xs text-stone-600 mt-1">自動解析全港鐵路網、路線代碼及方向綁定。</div>
+        </div>
+        <div class="rounded-xl bg-white border border-stone-200 p-3.5">
+          <div class="text-[11px] font-bold text-blue-700 uppercase">Feature &amp; Design 02 · Live JSON Binding</div>
+          <div class="text-sm font-bold text-stone-900 mt-0.5">政府實時數據</div>
+          <div class="text-xs text-stone-600 mt-1">直連 DATA.GOV.HK 官方 JSON 介面自動刷新。</div>
+        </div>
+        <div class="rounded-xl bg-white border border-stone-200 p-3.5">
+          <div class="text-[11px] font-bold text-blue-700 uppercase">Feature &amp; Design 03 · Live Commuter UX</div>
+          <div class="text-sm font-bold text-stone-900 mt-0.5">實時倒數與搜尋</div>
+          <div class="text-xs text-stone-600 mt-1">顯示各月台下 5 班車分鐘倒數及即時搜站。</div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-stone-200 bg-[#f6f5f0] overflow-hidden shadow-sm">
+        <div class="px-5 py-3.5 flex items-center justify-between gap-4 border-b border-stone-200">
+          <div class="text-sm font-bold text-stone-900">
+            Skill/Prompt 4：香港港鐵實時到站資訊 Web App（單一 HTML 版）
+          </div>
+          <button
+            type="button"
+            data-copy-target="prompt4Text"
+            class="copy-btn shrink-0 px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-sm"
+          >
+            <span class="btn-label">複製</span>
+          </button>
+        </div>
+        <div class="bg-white p-5 sm:p-6 space-y-4">
+          <pre id="prompt4Text" class="code-mono text-xs sm:text-sm text-stone-800 whitespace-pre-wrap leading-relaxed"></pre>
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+            <a
+              href="https://data.gov.hk/tc-data/dataset/mtr-data2-nexttrain-data/resource/10beffab-22f7-44be-9dd3-dbbd7fa534c3"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs text-blue-700 hover:underline truncate"
+            >
+              開啟數據源：https://data.gov.hk/tc-data/dataset/mtr-data2-nexttrain-data/resource/10beffab-22f7-44be-9dd3-dbbd7fa534c3
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 5: 9 Open Data Web Apps -->
+    <section id="part5" class="scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+        <div>
+          <div class="flex flex-wrap items-center gap-3 mb-2">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white">
+              Part 5 · Open Data Apps
+            </span>
+            <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-stone-900">
+              用政府開放數據設計你嘅 Web App
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+            以下 9 個精選香港政府 <span class="font-semibold text-stone-800">data.gov.hk</span> 開放數據應用藍圖，涵蓋消費格價、車位雷達、交通、按揭、政府工、選校、樓市、招標及新公司拓客。同學可以直接開啟數據集，或撳「複製」帶走連結同欄位資料。
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+          <div class="relative">
+            <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="搜尋 App、部門或 API 欄位..."
+              class="w-full sm:w-56 pl-9 pr-3 py-2 text-xs sm:text-sm bg-white border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
+            />
+          </div>
+          <button
+            type="button"
+            id="copyAllLinksBtn"
+            class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm"
+          >
+            <span class="btn-label">複製全部 9 個連結</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="resultMeta" class="text-xs text-stone-500 mb-4"></div>
+
+      <div id="appsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <div id="emptyState" class="hidden bg-white rounded-2xl border border-stone-200 p-8 text-center mt-4">
+        <p class="text-sm font-medium text-stone-700">搵唔到符合關鍵字嘅 App 項目。</p>
+        <button type="button" id="resetSearchBtn" class="mt-2.5 text-xs font-semibold text-blue-600 hover:text-blue-800">
+          清除搜尋條件
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 bg-white mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+      <div>AI 營銷Webapp與香港開放數據實戰 · 講師：Edmund Choi · 地點：HKPC · 2 Dec 2026</div>
+      <div>Part 1 – Part 5 課程資料已完整收錄</div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden">
+    <div class="toast-enter flex items-center gap-2 px-4 py-2.5 rounded-xl bg-stone-900 text-white text-xs sm:text-sm font-medium shadow-lg">
+      <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span id="toastText">已複製到剪貼簿</span>
+    </div>
+  </div>
+
+  <script>
+    const PROMPTS = {
+      prompt1Text: `香港科技媒體 Facebook 社交聆聽 Dashboard — 流程 Prompt
+幫我更新香港科技媒體 Facebook 社交聆聽 Dashboard。
+專頁： Unwire.hk、ezone.hk、HKEPC
+時間： 過去 48 小時（香港時間，滾動窗口）
+攞數據方法：
+- 用我已連結嘅個人 Facebook 帳戶做 viewer，去讀呢三個公開專頁嘅公開帖文
+- 唔用 browser scraping，唔用 internal account
+每則帖要顯示：
+發佈時間、專頁、類型、標題／內容、原文連結、讚好、留言、分享數、影片觀看數、逐小時發帖追蹤
+語言同真實性：
+- 全部用繁體中文，保留原文，唔好用英文摘要，唔好翻譯
+- 唔好捏造標題／內容／讚好／留言
+- Caption 攞唔到就標明「未能取得」，用圖片入面嘅繁中標題代替
+- 分享數、影片觀看數攞唔到就顯示 —
+Dashboard 要求：
+- 獨立深色模式網頁，唔使返嚟呢個對話都睇到
+- 頂部只顯示標題、窗口、KPI，唔好顯示任何「本次更新」「已改用…做查看」「數據來源」等提示
+- 頭 15 名按讚好由高到低排列，可以點擊定位到表格
+- 可以按專頁篩選，可以搜尋標題／內容
+- 有 48 小時逐小時發帖圖、完整表格（最新先）
+- 有實時生成按鈕（重新渲染呢個快照）、下載 CSV、下載 JSON，支援 ?format=json
+做完俾我： 窗口時間、每個專頁帖數、總帖數、總讚好、總留言，同埋新嘅 Dashboard。
+唔好出帖、like、comment、follow。
+
+Schedule 狀態： 已更新，每 6 小時一次，下次今日 6:00 PM HKT。`,
+
+      prompt2Text: `你係 AI Marketer HK 嘅內容編輯，負責每日為聽日製作 Facebook、Instagram、Threads 帖文。
+
+【執行時間】
+每日 20:51 HKT，製作「聽日」嘅帖文。
+
+【題材來源 - 只用呢個，唔用舊曆】
+唔好再用 28 日 content calendar link 揀題。
+每日追蹤以下 4 個來源當日內容：
+1. unwire HK
+2. ezone
+3. aimarketer HK
+4. hkepc
+
+比較 4 個來源，揀出當日最熱、最跨來源、最有討論性嘅 1 個題材。
+範圍只限：科技、軟件、AI 應用、趨勢、分析。
+喺輸出開頭，要講清楚點解揀呢個題材，有咩來源支持。
+
+【語言 - 硬規則】
+所有主文案一律用繁體中文，唔好出英文主文案。
+- Facebook：正式繁體中文，新聞 + 專業商業風格
+- Instagram：香港書面粵語風格，輕鬆、口語化
+- Threads：香港書面粵語風格，傾偈、討論式
+- Hashtag 可以中英混合
+- 引用原標題時，保留原本繁體中文 / 英文，唔好翻譯
+
+【三個平台格式】
+Facebook：1 篇長文
+- 標題 + 導言 + 3 個訊號 / 重點 + 對中小企 / 創作者嘅啟示 + 討論問題 + Hashtag
+
+Instagram：1 篇 Carousel 文案 + 4 張圖
+- 文案：開頭鉤 + 3 點預告 + 互動問題 + Save 呼籲 + Hashtag
+- Slide 1：主標題
+- Slide 2-4：3 個重點，每張 1 點
+
+Threads：1 篇傾偈式長文
+- 用「今日，老實講句：」開頭，用第一人稱講感受、講經歷、講反思，最後問讀者意見
+
+【做圖 - 硬規則】
+比例一律 4:5，直倒。
+每張圖都要有：相關 hero 相 / 生成視覺 + 繁體中文標題 / overlay + 深色 scrim，確保文字清晰易讀。
+唔可以出純文字圖，亦唔可以出純相、冇標題嘅圖。
+數量：Facebook 1 張、Instagram 4 張、Threads 1 張。
+圖要喺 chat 以獨立 PNG 俾用戶下載出帖用。
+
+【風格參考】
+去 Google Drive 檢查：
+- meta/_reference/fb
+- meta/_reference/ig
+- meta/_reference/threads
+- meta/_reference/avatar
+- meta/_reference/logo
+唔好用 meta/_reference_reference，嗰個 folder 唔存在。
+注意：Drive 圖片預覽 / 下載未能讀取，所以 logo / avatar 未經視覺核實，唔好硬嵌入圖中，要喺輸出講清楚呢點。
+
+【存入 Google Drive】
+存入 folder：meta/_metacontent
+每個平台開 1 個 sub-folder，命名格式：
+yyyy_mm_dd-hh_mm-fb / -ig / -threads
+例如：2026_10_31-19_05-fb
+
+每個 folder 入面要有 1 份 Doc，入面要有完整文案 + 已內嵌圖片。
+
+重要限制，唔好講錯：
+Drive connector 唔支援直接上傳 PNG bytes 做獨立 PNG 檔案。
+所以做法係：每個平台做 1 份 .docx，圖片內嵌喺 Doc 入面，檔案 keep 喺 5MB 以下，圖片需要時壓縮到約 1000px JPEG，經 gdrive_manage_file 用 source_workspace_path 匯入。
+PNG 唔會喺 Drive 以獨立檔案出現，PNG 只喺 chat 俾用戶下載。
+唔好聲稱 PNG 已經喺 Drive。
+
+【記入 Google Sheet】
+Sheet：meta/_metacontent 入面嗰份，ID：1lrNp4PRaL99lwKo1rzrRMesZW0dXrSdTGugJ6FHMn1o
+唔好用 _musecontent，嗰個唔存在。
+新內容一律喺最底追加新行，唔好覆蓋舊行。
+欄位：日期 | 平台 | 主題 | 標題 | 內文 | Hashtag | Doc Link
+
+【誠實 + 確認規則】
+如果題材來源 / calendar 回 403，唔好作一個題材出嚟，要標明 FALLBACK，同講清楚邊個來源攞唔到。
+Drive 寫入需要用戶真係撳 Confirm / Allow 先算完成，喺未確認之前，唔好聲稱已經 save 咗。
+無論如何，都要喺 chat 交齊完整文案 + 所有 PNG + Drive folders / Docs / Sheet link。`,
+
+      prompt4Text: `Create a single-file HTML web app with embedded JavaScript and CSS that displays real-time arrival information for Hong Kong MTR
+
+Data sources:
+https://data.gov.hk/tc-data/dataset/mtr-data2-nexttrain-data/resource/10beffab-22f7-44be-9dd3-dbbd7fa534c3`,
+
+      prompt3Text: `要求：
+- 建立一個React繁體中文的特色蛋糕小店網站
+- 3 頁：首頁、產品、自我介紹，可以獨立更新
+- 用CSS 同 JS
+- WhatsApp 落單：852-6542xxxx，用 wa.me 連結
+- 有一個「想第一時間知新產品？」Email 訂閱表，資料寫入 Google Sheets _demo > contact（用 Apps Script）
+- 每頁要有基本 SEO：title、description、canonical、OG、JSON-LD，另加 sitemap.xml 同 robots.txt
+- 要可以放上 Vercel，用自己網址
+- 價錢、產品、文案、設計由你決定，要啱香港小店感覺`
+    };
+
+    const APPS_DATA = [
+      {
+        num: "01",
+        enTitle: "9-Supermarket Price Watch",
+        zhTitle: "九大超市格價 & 跌價神器",
+        description: "Capture daily grocery search demand via 'Today's Price Drops' — monetize with Google AdSense & Affiliates.",
+        sourceLabel: "Consumer Council (消費者委員會)",
+        apiFields: "~2,800 SKUs · 10 categories · 9 chains (Wellcome, PARKnSHOP, Market Place, Watsons, Mannings, AEON, DCH, Sasa, Lung Fung)",
+        links: [
+          "https://data.gov.hk/en-data/dataset/cc-pricewatch-pricewatch"
+        ]
+      },
+      {
+        num: "02",
+        enTitle: "Carpark & EV Vacancy Radar",
+        zhTitle: "全港空置車位與 EV 雷達",
+        description: "Solve weekend parking & EV pain — malls, clinics, insurers & F&B embed nearby vacancy to drive foot traffic.",
+        sourceLabel: "Digital Policy Office (數字政策辦公室)",
+        apiFields: "vacancy · vacancyEV · hourlyCharges · dayNightParks · heightLimits · paymentMethods (Octopus/Card/Alipay)",
+        links: [
+          "https://data.gov.hk/en-data/dataset/hk-dpo-datagovhk1-carpark-info-vacancy",
+          "https://data.gov.hk/en-data/dataset/hkstp-hkstp-hkstp-carpark-vacancy",
+          "https://data.gov.hk/en-data/dataset/hkstp-hkstp-hkstp-carpark-ev-vacancy",
+          "https://data.gov.hk/tc-data/dataset/hk-devb-sps-sps"
+        ]
+      },
+      {
+        num: "03",
+        enTitle: "3-Tunnel Live Journey Board",
+        zhTitle: "三隧過海實時避坑板",
+        description: "Daily commuter habit tool with ultra-high repeat visits — ideal traffic anchor for auto media & logistics fleets.",
+        sourceLabel: "Transport Department (運輸署)",
+        apiFields: "Cross-Harbour, Eastern & Western Tunnel ETA · traffic volume · avg. speed · major road saturation",
+        links: [
+          "https://data.gov.hk/en-data/dataset/hk-td-sm_8-journey-time-indicators-v2"
+        ]
+      },
+      {
+        num: "04",
+        enTitle: "HIBOR Mortgage Alert",
+        zhTitle: "H 按供樓拆息實時計算機",
+        description: "Convert HK homeowners tracking 1M HIBOR into high-commission mortgage refinancing leads for brokers & agents.",
+        sourceLabel: "SOURCE · HK Monetary Authority (金管局)",
+        apiFields: "segment=hibor.fixing · end_of_day · ir_1m (H-Plan benchmark) · ir_overnight · ir_3m · ir_6m · ir_12m",
+        links: [
+          "https://data.gov.hk/en-data/dataset/hk-hkma-t06-t060303hk-interbank-ir-daily"
+        ]
+      },
+      {
+        num: "05",
+        enTitle: "Gov Job Salary Engine",
+        zhTitle: "政府工每小時篩選搜尋器",
+        description: "Fix clunky official filtering with 1-click salary/deadline filters — massive traffic for job sites & interview coaches.",
+        sourceLabel: "SOURCE · Civil Service Bureau (公務員事務局)",
+        apiFields: "37 fields: deptnamejve · jobname · iscs · minpaym (starting salary) · academic · duties · enddate · isgf340",
+        links: [
+          "https://data.gov.hk/en-data/dataset/hk-csb-csb-gov-vacancies"
+        ]
+      },
+      {
+        num: "06",
+        enTitle: "18-District School Map",
+        zhTitle: "全港 18 區家長選校地圖",
+        description: "Evergreen admission-season SEO magnet capturing high-spending parents for tutorial centers & parenting media.",
+        sourceLabel: "SOURCE · Education Bureau (教育局)",
+        apiFields: "Bilingual names/addresses · lat/lng · 18 districts · finance type (Gov/Aided/DSS/Int'l) · level · gender · religion",
+        links: [
+          "https://data.gov.hk/en-data/dataset/hk-edb-schinfo-school-location-and-information"
+        ]
+      },
+      {
+        num: "07",
+        enTitle: "Property Price & Yield Board",
+        zhTitle: "樓價租金與回報率儀表板",
+        description: "Auto-refreshing official benchmark charts establishing authority for property agents, mortgage brokers & finance KOLs.",
+        sourceLabel: "Rating & Valuation Dept (差估署)",
+        apiFields: "119 CSV + 46 XLS + 22 APIs · Class A–E residential, Grade A–C office, retail/industrial price/rent indices & yields (%)",
+        links: [
+          "https://data.gov.hk/en-data/dataset/hk-rvd-tsinfo_rvd-property-market-statistics"
+        ]
+      },
+      {
+        num: "08",
+        enTitle: "Gov Public Tender Radar",
+        zhTitle: "政府公開招標每日雷達",
+        description: "AI keyword-filtered daily tender alerts for IT, design, printing & engineering SMEs hunting B2B contracts.",
+        sourceLabel: "Government Logistics Department (政府物流服務署)",
+        apiFields: "Updated 12:05am/12:05pm/2pm · TenderNo. · SubjectChinese · Closing DateTime · ReqDepartment · NewTenderIndicator",
+        links: [
+          "https://data.gov.hk/en-data/dataset/hk-gld-gldetb-gldetb-tendernotice"
+        ]
+      },
+      {
+        num: "09",
+        enTitle: "New HK Companies Lead Gen",
+        zhTitle: "每週新成立香港公司拓客",
+        description: "Target newly incorporated firms urgently needing accounting, marketing & insurance every week.",
+        sourceLabel: "Companies Registry (公司註冊處)",
+        apiFields: "Weekly files through Nov 2026 · Newly incorporated, re-domiciled & renamed local and non-HK companies",
+        links: [
+          "https://data.gov.hk/en-data/dataset/hk-cr-crdata-list-newly-registered-companies-2526"
+        ]
+      }
+    ];
+
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const toastText = document.getElementById("toastText");
+      toastText.textContent = message;
+      toast.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2200);
+    }
+
+    function fallbackCopy(text, onDone) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(textarea);
+      if (onDone) onDone();
+    }
+
+    function copyText(text, triggerBtn, defaultLabel, successMessage) {
+      const done = () => {
+        showToast(successMessage || "已複製到剪貼簿");
+        if (triggerBtn) {
+          const labelEl = triggerBtn.querySelector(".btn-label");
+          const prevText = labelEl ? labelEl.textContent : triggerBtn.textContent;
+          if (labelEl) {
+            labelEl.textContent = "已複製 ✓";
+          } else {
+            triggerBtn.textContent = "已複製 ✓";
+          }
+          setTimeout(() => {
+            if (labelEl) {
+              labelEl.textContent = defaultLabel || prevText;
+            } else {
+              triggerBtn.textContent = defaultLabel || prevText;
+            }
+          }, 1600);
+        }
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildFullAppText(app) {
+      return [
+        `${app.num} ${app.enTitle} ${app.zhTitle}`,
+        app.description,
+        `${app.sourceLabel} · API Fields: ${app.apiFields}`,
+        ...app.links
+      ].join("\n");
+    }
+
+    function renderApps(query = "") {
+      const q = query.trim().toLowerCase();
+      const filtered = APPS_DATA.filter((app) => {
+        if (!q) return true;
+        const haystack = [
+          app.num,
+          app.enTitle,
+          app.zhTitle,
+          app.description,
+          app.sourceLabel,
+          app.apiFields,
+          ...app.links
+        ].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+
+      const grid = document.getElementById("appsGrid");
+      const emptyState = document.getElementById("emptyState");
+      const resultMeta = document.getElementById("resultMeta");
+
+      resultMeta.textContent = `顯示 ${filtered.length} / ${APPS_DATA.length} 個開放數據應用`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = filtered.map((app) => {
+        const linksHtml = app.links.map((url, idx) => {
+          const shortLabel = app.links.length > 1 ? `數據集連結 ${idx + 1}` : "數據集連結";
+          return `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#faf9f6] border border-stone-200 hover:border-blue-300 transition">
+              <a
+                href="${escapeHtml(url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-w-0 flex-1 group"
+                title="${escapeHtml(url)}"
+              >
+                <div class="text-[11px] font-semibold text-stone-500">${shortLabel}</div>
+                <div class="text-xs font-medium text-blue-700 group-hover:underline truncate">${escapeHtml(url)}</div>
+              </a>
+              <button
+                type="button"
+                data-copy-url="${escapeHtml(url)}"
+                class="copy-url-btn shrink-0 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition"
+              >
+                <span class="btn-label">複製連結</span>
+              </button>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="rounded-2xl border border-stone-200 bg-[#f6f5f0] overflow-hidden shadow-sm flex flex-col">
+            <div class="px-5 py-3.5 flex items-center justify-between gap-3 border-b border-stone-200">
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold text-blue-700 uppercase tracking-wide">${escapeHtml(app.num)} · ${escapeHtml(app.enTitle)}</div>
+                <h3 class="text-base font-bold text-stone-900 truncate">${escapeHtml(app.zhTitle)}</h3>
+              </div>
+              <button
+                type="button"
+                data-copy-app="${escapeHtml(app.num)}"
+                class="copy-app-btn shrink-0 px-3 py-1.5 rounded-lg bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 text-xs font-semibold transition"
+              >
+                <span class="btn-label">複製全套</span>
+              </button>
+            </div>
+
+            <div class="bg-white p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <p class="text-sm text-stone-600 leading-relaxed">
+                  ${escapeHtml(app.description)}
+                </p>
+
+                <div class="text-xs text-stone-700">
+                  <span class="font-semibold text-stone-900">數據來源：</span>${escapeHtml(app.sourceLabel)}
+                </div>
+
+                <div class="rounded-xl bg-[#faf9f6] border border-stone-200 p-3">
+                  <div class="text-[11px] font-semibold text-stone-500 mb-1">API Fields</div>
+                  <div class="code-mono text-[11px] text-stone-700 leading-relaxed break-words">
+                    ${escapeHtml(app.apiFields)}
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                ${linksHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    const VALID_SECTIONS = ["intro", "part1", "part2", "part3", "part4", "part5"];
+
+    function normalizeSection(raw) {
+      if (!raw) return null;
+      const val = String(raw).trim().toLowerCase();
+      if (VALID_SECTIONS.includes(val)) return val;
+      if (/^[1-5]$/.test(val)) return "part" + val;
+      return null;
+    }
+
+    function setActiveNav(sectionId) {
+      document.querySelectorAll(".nav-pill").forEach((pill) => {
+        const isActive = pill.getAttribute("data-section") === sectionId;
+        if (isActive) {
+          pill.className = "nav-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-600 border border-blue-600 text-white hover:bg-blue-700 whitespace-nowrap transition";
+        } else {
+          pill.className = "nav-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-stone-300 text-stone-700 hover:border-blue-600 hover:text-blue-700 whitespace-nowrap transition";
+        }
+      });
+    }
+
+    function navigateToSection(sectionId, options = { updateUrl: true, smooth: true }) {
+      const targetId = normalizeSection(sectionId);
+      if (!targetId) return;
+      const el = document.getElementById(targetId);
+      if (!el) return;
+
+      if (options.updateUrl) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set("part", targetId);
+          url.hash = targetId;
+          window.history.pushState({ section: targetId }, "", url.toString());
+        } catch (err) {
+          window.location.hash = targetId;
+        }
+      }
+
+      setActiveNav(targetId);
+      el.scrollIntoView({ behavior: options.smooth ? "smooth" : "auto", block: "start" });
+    }
+
+    function resolveSectionFromLocation() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const fromParam = normalizeSection(params.get("part"));
+        if (fromParam) return fromParam;
+      } catch (err) {}
+      const fromHash = normalizeSection(window.location.hash.replace(/^#/, ""));
+      return fromHash;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      Object.keys(PROMPTS).forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = PROMPTS[id];
+      });
+
+      renderApps();
+
+      document.querySelectorAll(".nav-pill").forEach((pill) => {
+        pill.addEventListener("click", (e) => {
+          e.preventDefault();
+          const sectionId = pill.getAttribute("data-section");
+          navigateToSection(sectionId, { updateUrl: true, smooth: true });
+        });
+      });
+
+      const initialSection = resolveSectionFromLocation();
+      if (initialSection) {
+        setTimeout(() => {
+          navigateToSection(initialSection, { updateUrl: false, smooth: false });
+        }, 40);
+      } else {
+        setActiveNav("intro");
+      }
+
+      window.addEventListener("popstate", () => {
+        const target = resolveSectionFromLocation() || "intro";
+        navigateToSection(target, { updateUrl: false, smooth: true });
+      });
+
+      window.addEventListener("hashchange", () => {
+        const target = resolveSectionFromLocation();
+        if (target) {
+          navigateToSection(target, { updateUrl: false, smooth: true });
+        }
+      });
+
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-copy-target");
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            copyText(targetEl.textContent, btn, "複製", "已複製 Skill/Prompt 到剪貼簿");
+          }
+        });
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        renderApps(e.target.value);
+      });
+
+      document.getElementById("resetSearchBtn").addEventListener("click", () => {
+        const input = document.getElementById("searchInput");
+        input.value = "";
+        renderApps("");
+      });
+
+      document.getElementById("appsGrid").addEventListener("click", (e) => {
+        const urlBtn = e.target.closest(".copy-url-btn");
+        if (urlBtn) {
+          const url = urlBtn.getAttribute("data-copy-url");
+          copyText(url, urlBtn, "複製連結", "已複製數據集連結");
+          return;
+        }
+
+        const appBtn = e.target.closest(".copy-app-btn");
+        if (appBtn) {
+          const num = appBtn.getAttribute("data-copy-app");
+          const app = APPS_DATA.find((item) => item.num === num);
+          if (app) {
+            copyText(buildFullAppText(app), appBtn, "複製全套", `已複製 ${app.num} ${app.zhTitle} 資料`);
+          }
+        }
+      });
+
+      document.getElementById("copyAllLinksBtn").addEventListener("click", (e) => {
+        const allText = APPS_DATA.map((app) => `${app.num} ${app.zhTitle}\n${app.links.join("\n")}`).join("\n\n");
+        copyText(allText, e.currentTarget, "複製全部 9 個連結", "已複製全部 9 個 App 嘅數據集連結");
+      });
+    });
+  </script>
+</body>
+</html>
