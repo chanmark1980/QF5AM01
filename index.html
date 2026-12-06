@@ -55,10 +55,13 @@
           Demo 4：SEO / GEO 優化
         </a>
         <a href="#demo5" data-section="demo5" class="nav-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-stone-300 text-stone-700 hover:border-blue-600 hover:text-blue-700 whitespace-nowrap transition">
-          Demo 5：14 個 Open Data App
+          Demo 5：Master Skill
         </a>
         <a href="#demo6" data-section="demo6" class="nav-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-stone-300 text-stone-700 hover:border-blue-600 hover:text-blue-700 whitespace-nowrap transition">
-          Demo 6：港鐵實時 Webapp
+          Demo 6：14 個 Open Data App
+        </a>
+        <a href="#demo7" data-section="demo7" class="nav-pill px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-stone-300 text-stone-700 hover:border-blue-600 hover:text-blue-700 whitespace-nowrap transition">
+          Demo 7：港鐵實時 Webapp
         </a>
       </nav>
     </div>
@@ -74,7 +77,7 @@
       </h1>
       <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-stone-700">
         <div><span class="font-semibold text-stone-900">講師：</span>Edmund Choi</div>
-        <div><span class="font-semibold text-stone-900">課程內容：</span>Demo 1 – Demo 6 AI Coding 實戰工作坊</div>
+        <div><span class="font-semibold text-stone-900">課程內容：</span>Demo 1 – Demo 7 AI Coding 實戰工作坊</div>
       </div>
 
       <hr class="my-6 border-stone-200" />
@@ -82,7 +85,7 @@
       <div class="rounded-2xl bg-[#f0f5ff] border border-[#d6e4ff] p-5 sm:p-6">
         <div class="text-xs font-bold text-blue-700 uppercase tracking-wider mb-1.5">課堂引言</div>
         <p class="text-sm sm:text-base text-stone-700 leading-relaxed">
-          歡迎來到《PolyU QF5 AI Marketing 課程 AI Coding 專頁》！本頁收錄課堂上演示及實作使用嘅 Demo 1 至 Demo 6 完整 Skill/Prompt 與技術架構指引。同學只需點擊各示範右上角嘅「複製」按鈕，即可將 Skill/Prompt 帶走，喺課堂上即時用 AI 工具開發出具備 SEO 結構、GA4/GTM 事件追蹤及實戰商業價值嘅網頁與應用程式。
+          歡迎來到《PolyU QF5 AI Marketing 課程 AI Coding 專頁》！本頁收錄課堂上演示及實作使用嘅 Demo 1 至 Demo 7 完整 Skill/Prompt 與技術架構指引。同學只需點擊各示範右上角嘅「複製」按鈕，即可將 Skill/Prompt 帶走，喺課堂上即時用 AI 工具開發出具備 SEO 結構、GA4/GTM 事件追蹤及實戰商業價值嘅網頁與應用程式。
         </p>
       </div>
     </section>
@@ -132,6 +135,37 @@
           </div>
           <div class="bg-white p-5 sm:p-6">
             <pre id="demo1Part1Text" class="code-mono text-xs sm:text-sm text-stone-800 whitespace-pre-wrap leading-relaxed"></pre>
+          </div>
+        </div>
+
+        <!-- 附註式額外 Prompt -->
+        <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-xl border border-stone-200 bg-white px-4 py-3 flex items-center justify-between gap-3 shadow-sm">
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold text-stone-500">如果未能預覽，請再輸入：</div>
+              <div id="demo1Extra1" class="code-mono text-xs sm:text-sm font-semibold text-stone-900 mt-0.5 truncate">用Canvas讓我preview</div>
+            </div>
+            <button
+              type="button"
+              data-copy-target="demo1Extra1"
+              class="copy-btn shrink-0 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition"
+            >
+              <span class="btn-label">複製</span>
+            </button>
+          </div>
+
+          <div class="rounded-xl border border-stone-200 bg-white px-4 py-3 flex items-center justify-between gap-3 shadow-sm">
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold text-stone-500">如果下載的檔案不是 html 格式，請再輸入：</div>
+              <div id="demo1Extra2" class="code-mono text-xs sm:text-sm font-semibold text-stone-900 mt-0.5 truncate">react檔案要打包成.html</div>
+            </div>
+            <button
+              type="button"
+              data-copy-target="demo1Extra2"
+              class="copy-btn shrink-0 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition"
+            >
+              <span class="btn-label">複製</span>
+            </button>
           </div>
         </div>
       </div>
@@ -184,6 +218,30 @@
         示範點樣指示 AI 將 Google Tag Manager（GTM）追蹤碼正確插入網站每一個頁面嘅 <code class="code-mono text-xs bg-stone-100 px-1.5 py-0.5 rounded">&lt;head&gt;</code> 標籤之後，確保每頁只載入一次標籤，令 Demo 1 預留嘅 <code class="code-mono text-xs bg-stone-100 px-1.5 py-0.5 rounded">dataLayer</code> 事件即時運作。
       </p>
 
+      <div class="mb-4 rounded-2xl border border-blue-200 bg-[#f0f5ff] p-4 sm:p-5">
+        <label for="gtmTagInput" class="block text-xs sm:text-sm font-bold text-stone-900 mb-1.5">
+          步驟 1：請先貼上你自己的完整 GTM Tag 程式碼（必填）
+        </label>
+        <textarea
+          id="gtmTagInput"
+          rows="5"
+          placeholder="請在此貼上從 Google Tag Manager 複製的整段 <script>...</script> 追蹤碼..."
+          class="code-mono w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
+        ></textarea>
+        <div class="mt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <p id="gtmTagStatus" class="text-xs text-stone-600">
+            貼上整段包含 <code class="code-mono bg-white px-1 py-0.5 rounded border border-stone-200">&lt;script&gt;</code> 的 GTM 追蹤碼後，才會生成並開放複製 Skill/Prompt 2。
+          </p>
+          <button
+            type="button"
+            id="generateGtmPromptBtn"
+            class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm shrink-0"
+          >
+            生成專屬 Skill/Prompt
+          </button>
+        </div>
+      </div>
+
       <div class="rounded-2xl border border-stone-200 bg-[#f6f5f0] overflow-hidden shadow-sm">
         <div class="px-5 py-3.5 flex items-center justify-between gap-4 border-b border-stone-200">
           <div class="text-sm font-bold text-stone-900">
@@ -191,14 +249,16 @@
           </div>
           <button
             type="button"
+            id="copyDemo2Btn"
             data-copy-target="demo2Text"
-            class="copy-btn shrink-0 px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-sm"
+            disabled
+            class="copy-btn shrink-0 px-4 py-1.5 rounded-lg bg-stone-300 text-stone-500 text-xs font-semibold transition cursor-not-allowed"
           >
-            <span class="btn-label">複製</span>
+            <span class="btn-label">請先貼上 GTM Tag</span>
           </button>
         </div>
         <div class="bg-white p-5 sm:p-6">
-          <pre id="demo2Text" class="code-mono text-xs sm:text-sm text-stone-800 whitespace-pre-wrap leading-relaxed"></pre>
+          <pre id="demo2Text" class="code-mono text-xs sm:text-sm text-stone-400 whitespace-pre-wrap leading-relaxed">尚未貼上 GTM Tag 程式碼。請於上方輸入框貼上你自己的整段 GTM 追蹤碼，系統會即時為你生成專屬 Skill/Prompt。</pre>
         </div>
       </div>
     </section>
@@ -250,7 +310,7 @@
 
       <div class="mb-3 rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs sm:text-sm text-amber-900 flex items-start gap-2">
         <span class="shrink-0 font-bold">💡 實作提示：</span>
-        <span>複製 Skill/Prompt 4 後，請記得先喺第一句填入你自己網站嘅完整網址（例如 <code class="code-mono text-xs bg-amber-100 px-1 rounded">https://your-site.vercel.app</code>），先至交畀 AI 生成檔案。</span>
+        <span>複製 Skill/Prompt 4 後，請記得先喺第一句填入你自己網站嘅完整網址，先至交畀 AI 生成檔案。</span>
       </div>
 
       <div class="rounded-2xl border border-stone-200 bg-[#f6f5f0] overflow-hidden shadow-sm">
@@ -272,12 +332,65 @@
       </div>
     </section>
 
+    <!-- DEMO 5: MASTER SKILL hk-shop-seo-gtm-web -->
     <section id="demo5" class="scroll-mt-24">
+      <div class="rounded-2xl border-2 border-indigo-200 bg-gradient-to-br from-[#f5f7ff] to-white p-6 sm:p-8 shadow-sm space-y-6">
+        <div>
+          <div class="flex flex-wrap items-center gap-3 mb-2">
+            <span class="inline-flex items-center px-4 py-1.5 rounded-full text-sm sm:text-base font-bold bg-indigo-700 text-white">
+              Demo 5 · Master Skill
+            </span>
+            <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-stone-900">
+              hk-shop-seo-gtm-web（完整自動化建站技能）
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+            將今次由建站、WhatsApp 落單、GTM/GA4 事件追蹤（含 Import JSON）到 SEO／GEO（<code class="code-mono text-xs bg-white px-1.5 py-0.5 rounded border border-stone-200">JSON-LD</code>、<code class="code-mono text-xs bg-white px-1.5 py-0.5 rounded border border-stone-200">llms.txt</code>、<code class="code-mono text-xs bg-white px-1.5 py-0.5 rounded border border-stone-200">llms-full.txt</code>、<code class="code-mono text-xs bg-white px-1.5 py-0.5 rounded border border-stone-200">sitemap.xml</code>、<code class="code-mono text-xs bg-white px-1.5 py-0.5 rounded border border-stone-200">robots.txt</code>）嘅完整流程，儲存並啟用為可重複使用技能 <code class="code-mono text-xs bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-semibold">hk-shop-seo-gtm-web</code>。新版流程更特別加入 <strong>Harness Agent Quality Review</strong> 獨立質檢步驟：在交付最終成品前，自動指派 Harness Agent 逐項核對資料夾結構、WhatsApp 連結、單一 GTM 標籤、dataLayer 參數、JSON-LD 價格與 FAQ 一致性、sitemap.xml 及 robots.txt，確保零錯漏先打包輸出。
+          </p>
+        </div>
+
+        <!-- Example Trigger Prompt -->
+        <div class="rounded-xl border border-indigo-200 bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-indigo-700 mb-1">日後觸發示範指令（替換行業或客戶即可重用）：</div>
+            <div id="masterSkillExample" class="text-xs sm:text-sm text-stone-800 font-medium leading-relaxed">幫我用 hk-shop-seo-gtm-web 建立一個香港精品咖啡豆小店的多頁靜態網站，連同 WhatsApp 落單、GTM import file 同完整 SEO/GEO 檔案，準備放上 Vercel。</div>
+          </div>
+          <button
+            type="button"
+            data-copy-target="masterSkillExample"
+            class="copy-btn shrink-0 px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition"
+          >
+            <span class="btn-label">複製示範指令</span>
+          </button>
+        </div>
+
+        <!-- Full Master Skill Box -->
+        <div class="rounded-2xl border border-stone-200 bg-[#f6f5f0] overflow-hidden shadow-sm">
+          <div class="px-5 py-3.5 flex items-center justify-between gap-4 border-b border-stone-200">
+            <div class="text-sm font-bold text-stone-900">
+              Master Skill 完整內容：hk-shop-seo-gtm-web
+            </div>
+            <button
+              type="button"
+              data-copy-target="masterSkillFullText"
+              class="copy-btn shrink-0 px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-sm"
+            >
+              <span class="btn-label">複製 Master Skill</span>
+            </button>
+          </div>
+          <div class="bg-white p-5 sm:p-6">
+            <pre id="masterSkillFullText" class="code-mono text-xs sm:text-sm text-stone-800 whitespace-pre-wrap leading-relaxed max-h-[32rem] overflow-y-auto"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo6" class="scroll-mt-24">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
         <div>
           <div class="flex flex-wrap items-center gap-3 mb-2">
             <span class="inline-flex items-center px-4 py-1.5 rounded-full text-sm sm:text-base font-bold bg-blue-600 text-white">
-              Demo 5
+              Demo 6
             </span>
             <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-stone-900">
               14 個香港政府開放數據 Web App 靈感庫
@@ -330,10 +443,10 @@
       </div>
     </section>
 
-    <section id="demo6" class="scroll-mt-24">
+    <section id="demo7" class="scroll-mt-24">
       <div class="flex flex-wrap items-center gap-3 mb-2">
         <span class="inline-flex items-center px-4 py-1.5 rounded-full text-sm sm:text-base font-bold bg-blue-600 text-white">
-          Demo 6
+          Demo 7
         </span>
         <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-stone-900">
           港鐵 MTR 實時到站 Webapp
@@ -364,18 +477,18 @@
       <div class="rounded-2xl border border-stone-200 bg-[#f6f5f0] overflow-hidden shadow-sm">
         <div class="px-5 py-3.5 flex items-center justify-between gap-4 border-b border-stone-200">
           <div class="text-sm font-bold text-stone-900">
-            Skill/Prompt 6：港鐵 MTR 實時到站查詢 Webapp（單一 HTML 版）
+            Skill/Prompt 7：港鐵 MTR 實時到站查詢 Webapp（單一 HTML 版）
           </div>
           <button
             type="button"
-            data-copy-target="demo6Text"
+            data-copy-target="demo7Text"
             class="copy-btn shrink-0 px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-sm"
           >
             <span class="btn-label">複製</span>
           </button>
         </div>
         <div class="bg-white p-5 sm:p-6 space-y-4">
-          <pre id="demo6Text" class="code-mono text-xs sm:text-sm text-stone-800 whitespace-pre-wrap leading-relaxed"></pre>
+          <pre id="demo7Text" class="code-mono text-xs sm:text-sm text-stone-800 whitespace-pre-wrap leading-relaxed"></pre>
           <div class="pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
             <a
               href="https://data.gov.hk/tc-data/dataset/mtr-data2-nexttrain-data/resource/10beffab-22f7-44be-9dd3-dbbd7fa534c3"
@@ -395,7 +508,7 @@
   <footer class="border-t border-stone-200 bg-white mt-12">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
       <div>PolyU QF5 AI Marketing 課程 AI Coding 專頁 · 講師：Edmund Choi</div>
-      <div>已完整收錄 Demo 1 – Demo 6 全部課程內容</div>
+      <div>已完整收錄 Demo 1 – Demo 7 全部課程內容</div>
     </div>
   </footer>
 
@@ -431,14 +544,7 @@
 - 要可以放上 Vercel，用自己網址
 - 價錢、產品、文案、設計由你決定，要啱香港小店感覺`,
 
-      demo2Text: `Paste below GTM code onto every page of the website, immediately after the <head> element. Don't add more than one Google tag to each page.
 
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WTSH8CQS"><\/script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-<\/script>`,
 
       demo3Text: `This website has three HTML pages, and both GTM and GA4 are already connected to it. The site needs to record two custom events in GA4:
 
@@ -446,7 +552,72 @@ whatsapp_click: fires when a visitor clicks the "WhatsApp" button or link on any
 
 Each event should show up in GA4 under its exact name. Either add the appropriate triggers or dataLayer code to the HTML of all three pages, or give step-by-step instructions for creating the matching tags, triggers, and variables in GTM and for confirming and marking the events in GA4.`,
 
-      demo4Text: `Website URL: https://[請填入你自己的網站網址，例如 https://my-cake-shop.vercel.app]
+      masterSkillFullText: `hk-shop-seo-gtm-web
+
+Build a Traditional Chinese multi-page static HTML website for a Hong Kong small business or boutique shop, ready for Vercel deployment with WhatsApp ordering, GTM/GA4 dataLayer tracking, GTM container import JSON, and full SEO/GEO files (JSON-LD, llms.txt, llms-full.txt, sitemap.xml, robots.txt). Use when the user asks to create a Hong Kong local shop website (traditional multi-page HTML, no React), add GTM/GA4 custom event tracking or a GTM import file, or generate llms.txt, llms-full.txt, JSON-LD, sitemap.xml, and robots.txt for a Vercel-hosted static site.
+
+Instructions
+hk-shop-seo-gtm-web
+Build a production-ready, Traditional Chinese multi-page static HTML website for a Hong Kong small business, complete with WhatsApp ordering, GTM/GA4 event tracking, and full SEO/GEO deliverables packaged for Vercel.
+
+When to Use
+- The user wants a Traditional Chinese multi-page static HTML website (no React or SPA) for a Hong Kong boutique shop, bakery, studio, or local service.
+- The user wants separate folders (css/style.css, js/main.js, images/), wa.me WhatsApp ordering, and Vercel custom domain readiness.
+- The user wants GTM installation, dataLayer event tracking (such as whatsapp_click), or a ready-to-import GTM container JSON file.
+- The user wants a full SEO and GEO (AI search) package: unified @graph JSON-LD, llms.txt, llms-full.txt, sitemap.xml, and robots.txt.
+
+Workflow
+Step 1: Build the Multi-Page Static Architecture
+Create a clean directory under artifacts/file_generation/ttl=63d/intermediate/<site-slug>/:
+- index.html: Home page with hero, brand USPs, featured products, testimonials, and bottom CTA.
+- products.html: Catalog page with category filters, size/tier price selectors, order/delivery notices, and per-item WhatsApp order buttons.
+- about.html: Brand story, ingredient/quality standards, and an interactive FAQ accordion.
+- css/style.css: Responsive layout, readable desktop typography (17px+ body), light mode default with a dark mode toggle (localStorage), and floating WhatsApp button.
+- js/main.js: Mobile menu, dark mode toggle, category filtering, dynamic size/price/WhatsApp URL updates, FAQ accordion, and dataLayer event listener.
+- images/: Generate bespoke product and studio photos via image_gen:generate_image (with clean composition, text-free, no labels, no watermarks), copy them into images/, and reference them via relative paths with loading="lazy" on below-the-fold images (never Base64 Data URIs).
+- vercel.json and README.md: Include clean static Vercel config and setup notes. Keep all developer jargon (GTM, dataLayer, JSON-LD, canonical) out of the visible UI.
+
+Step 2: Configure WhatsApp Ordering and GTM / GA4 Tracking
+1. WhatsApp Links: Format order links as https://wa.me/<852-number>?text=<URL-encoded message>, dynamically updating product name, size, and price when the user switches size pills.
+2. GTM Snippet Placement: When the user provides a GTM container ID or script, place it immediately after <head> on every HTML page and ensure there is only one Google tag per page (removing any placeholder tags).
+3. dataLayer Events: Initialize window.dataLayer = window.dataLayer || []; before the tag loads. In js/main.js, listen for clicks on a[href*="wa.me"], [data-wa-order] and push:
+window.dataLayer.push({
+  event: 'whatsapp_click',
+  button_location: el.getAttribute('data-location') || 'unknown',
+  product_name: el.getAttribute('data-product') || 'general',
+  product_size: el.getAttribute('data-size') || '',
+  product_price: el.getAttribute('data-price') || '',
+  page_path: window.location.pathname
+});
+4. GTM Container Import File: When requested, generate gtm-import.json (exportFormatVersion: 2) containing Data Layer Variables (button_location, product_name, product_size, product_price), a Constant Variable for GA4 Measurement ID, a CUSTOM_EVENT trigger for whatsapp_click, and a gaawe (GA4 Event) tag. Instruct the user to import via Admin -> Import Container -> Merge so existing tags are preserved.
+
+Step 3: Sync SEO and GEO Deliverables
+Once the user confirms their deployment URL (e.g., https://example.vercel.app), synchronize all pages and root files:
+- Per-Page Meta: Update title, description, canonical, and Open Graph (og:type, og:title, og:description, og:url, og:image, og:locale: zh_HK).
+- Unified @graph JSON-LD: Embed a single <script type="application/ld+json"> in <head> containing three linked nodes: LocalBusiness (or Bakery/Store), Product items with AggregateOffer (matching visible HKD prices), and FAQPage (answers matching visible about.html text verbatim).
+- llms.txt: Lightweight Markdown index with H1 site name, blockquote summary, shop identity, USPs, and [Page Title](Absolute URL): summary links.
+- llms-full.txt: Plain-text/Markdown bundle with a brief header note explaining the difference from llms.txt, followed by the full cleaned body text (no nav, scripts, or duplicated footers) of every page, preserving exact wording and prices.
+- sitemap.xml: Include absolute <loc> URLs for all HTML pages plus llms.txt and llms-full.txt, with <lastmod> set to today's ISO 8601 date (YYYY-MM-DD). Regenerate sitemap.xml whenever any HTML, JSON-LD, or llms*.txt file changes.
+- robots.txt: Explicitly allow *, Googlebot, Bingbot, GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended, and CCBot, and reference Sitemap: https://<domain>/sitemap.xml. Never block /llms.txt or /llms-full.txt.
+
+Step 4: Validate and Package
+1. Run a Python validation script to verify:
+  - All JSON-LD blocks parse cleanly with json.loads().
+  - sitemap.xml parses cleanly with xml.etree.ElementTree.fromstring().
+  - Every images/... reference exists on disk and each page contains at most one Google tag.
+2. Package the project folder into artifacts/file_generation/ttl=63d/output/<site-slug>.zip and present it (along with gtm-import.json if generated) via google:show_file.
+
+Step 5: Harness Agent Quality Review
+Before delivering the final output to the user, assign a Harness Agent (via invoke_subagent) to independently review the generated site files and deliverables:
+1. Instruct the Harness Agent to inspect index.html, products.html, about.html, css/style.css, js/main.js, llms.txt, llms-full.txt, sitemap.xml, robots.txt, and any gtm-import.json against every requirement (folder separation, WhatsApp wa.me links, single GTM tag immediately after <head>, dataLayer event payload, JSON-LD price/FAQ parity with visible HTML, sitemap.xml lastmod, and robots.txt AI crawler rules).
+2. If the Harness Agent identifies any defects, mismatches, or missing items, send the issues back, fix every flagged item, re-run Step 4 validation and packaging, and confirm the review passes before presenting the final files.
+
+Gotchas
+- Always verify that AggregateOffer or Offer prices and FAQ answers in JSON-LD match the visible HTML text verbatim so Google Rich Results and AI crawlers do not flag mismatches.
+- Remind the user of any remaining placeholders (such as masked phone numbers, email, or GA4 Measurement ID G-XXXXXXXXXX) rather than inventing unverified contact details.
+- When updating content on an existing site, follow the 5-step sync order: HTML -> llms.txt & llms-full.txt -> JSON-LD -> sitemap.xml (lastmod) -> robots.txt.`,
+
+      demo4Text: `Website URL: https://[請填入你自己的網站網址]
 
 # TASK 1: Create llms.txt (lightweight index)
 Purpose: a concise guide for AI systems. Include:
@@ -487,7 +658,7 @@ Whenever content changes: (1) update the HTML pages, (2) sync llms.txt and llms-
 # OUTPUT
 Return each file in its own code block labelled with its filename: llms.txt, llms-full.txt, JSON-LD snippet, sitemap.xml, robots.txt. End with: (a) a list of any missing/assumed data, (b) a short validation checklist (JSON-LD validity, URLs resolve, sitemap lastmod updated).`,
 
-      demo6Text: `Create a single-file HTML web app with embedded JavaScript and CSS that displays real-time arrival information for Hong Kong MTR
+      demo7Text: `Create a single-file HTML web app with embedded JavaScript and CSS that displays real-time arrival information for Hong Kong MTR
 
 Data sources:
 https://data.gov.hk/tc-data/dataset/mtr-data2-nexttrain-data/resource/10beffab-22f7-44be-9dd3-dbbd7fa534c3
@@ -784,14 +955,14 @@ Try searching for any station in English, Traditional Chinese, or by 3-letter co
       }
     }
 
-    const VALID_SECTIONS = ["intro", "demo1", "demo1-part1", "demo1-part2", "demo2", "demo3", "demo4", "demo5", "demo6"];
+    const VALID_SECTIONS = ["intro", "demo1", "demo1-part1", "demo1-part2", "demo2", "demo3", "demo4", "demo5", "demo6", "demo7"];
 
     function normalizeSection(raw) {
       if (!raw) return null;
       const val = String(raw).trim().toLowerCase();
       if (VALID_SECTIONS.includes(val)) return val;
-      if (/^[1-6]$/.test(val)) return "demo" + val;
-      if (/^part([1-6])$/.test(val)) return "demo" + val.slice(4);
+      if (/^[1-7]$/.test(val)) return "demo" + val;
+      if (/^part([1-7])$/.test(val)) return "demo" + val.slice(4);
       return null;
     }
 
@@ -932,8 +1103,54 @@ Try searching for any station in English, Traditional Chinese, or by 3-letter co
         copyText(allText, e.currentTarget, "複製全部 14 個連結", "已複製全部 14 個 App 數據集連結");
       });
 
+      const gtmTagInput = document.getElementById("gtmTagInput");
+      const gtmGenerateBtn = document.getElementById("generateGtmPromptBtn");
+      const gtmTagStatus = document.getElementById("gtmTagStatus");
+      const copyDemo2Btn = document.getElementById("copyDemo2Btn");
+      const demo2Pre = document.getElementById("demo2Text");
+      let demo2Ready = false;
+
+      function updateDemo2Prompt(showError = false) {
+        const raw = (gtmTagInput.value || "").trim();
+        const hasTag = raw.length >= 20 && (/<script[\s>]/i.test(raw) || /googletagmanager\.com|GTM-|G-/i.test(raw));
+        if (!hasTag) {
+          demo2Ready = false;
+          copyDemo2Btn.disabled = true;
+          copyDemo2Btn.className = "copy-btn shrink-0 px-4 py-1.5 rounded-lg bg-stone-300 text-stone-500 text-xs font-semibold transition cursor-not-allowed";
+          copyDemo2Btn.querySelector(".btn-label").textContent = "請先貼上 GTM Tag";
+          demo2Pre.className = "code-mono text-xs sm:text-sm text-stone-400 whitespace-pre-wrap leading-relaxed";
+          demo2Pre.textContent = "尚未貼上 GTM Tag 程式碼。請於上方輸入框貼上你自己的整段 GTM 追蹤碼，系統會即時為你生成專屬 Skill/Prompt。";
+          if (showError) {
+            gtmTagStatus.className = "text-xs text-red-600 font-semibold";
+            gtmTagStatus.textContent = "請貼上完整的 GTM / Google Tag 程式碼（需包含 <script> 或 GTM-/G- 追蹤碼）。";
+          } else {
+            gtmTagStatus.className = "text-xs text-stone-600";
+            gtmTagStatus.textContent = "貼上整段包含 <script> 的 GTM 追蹤碼後，才會生成並開放複製 Skill/Prompt 2。";
+          }
+          return;
+        }
+
+        demo2Ready = true;
+        demo2Pre.className = "code-mono text-xs sm:text-sm text-stone-800 whitespace-pre-wrap leading-relaxed";
+        demo2Pre.textContent = `Paste below GTM code onto every page of the website, immediately after the <head> element. Don't add more than one Google tag to each page.\n\n${raw}`;
+        copyDemo2Btn.disabled = false;
+        copyDemo2Btn.className = "copy-btn shrink-0 px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-sm";
+        copyDemo2Btn.querySelector(".btn-label").textContent = "複製";
+        gtmTagStatus.className = "text-xs text-emerald-700 font-semibold";
+        gtmTagStatus.textContent = "已套用你貼上的整段 GTM 追蹤碼，可以點擊下方「複製」按鈕使用！";
+      }
+
+      if (gtmTagInput && gtmGenerateBtn) {
+        gtmTagInput.addEventListener("input", () => updateDemo2Prompt(false));
+        gtmGenerateBtn.addEventListener("click", () => updateDemo2Prompt(true));
+      }
+
       document.querySelectorAll(".copy-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
+          if (btn.id === "copyDemo2Btn" && !demo2Ready) {
+            showToast("請先貼上你自己的完整 GTM Tag 程式碼");
+            return;
+          }
           const targetId = btn.getAttribute("data-copy-target");
           const targetEl = document.getElementById(targetId);
           if (targetEl) {
